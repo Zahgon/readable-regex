@@ -9,12 +9,13 @@ import io.github.ricoapon.readableregex.internal.ReadableRegexOrderChecker;
  * Using this builder, you can create {@link ReadableRegexPattern} objects, which can be used to match the pattern against text.
  */
 public interface ReadableRegex<T extends ReadableRegex<T>> extends SyntacticSugarBuilder<T>, StandaloneBlockBuilder<T>, QuantifierBuilder<T>, FinishBuilder, GroupBuilder<T> {
+
     /**
      * This method is the starting point for all the builder methods.
      * @return Instance of the builder.
      */
     static ReadableRegex<?> regex() {
-        return new ReadableRegexOrderChecker<>(new MethodOrderChecker());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -25,6 +26,6 @@ public interface ReadableRegex<T extends ReadableRegex<T>> extends SyntacticSuga
      * @return Instance of the builder initialized with the given regular expression.
      */
     static ReadableRegex<?> regex(String regex) {
-        return regex().regexFromString(regex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -6,10 +6,10 @@ import static io.github.ricoapon.readableregex.ReadableRegex.regex;
  * Builder interface with methods to enhance user experience using shortcut methods.
  */
 public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends StandaloneBlockBuilder<T>, QuantifierBuilder<T>, GroupBuilder<T> {
+
     /*
     START of methods related to standalone blocks.
      */
-
     /**
      * Matches a word. This is the same as {@code \w+}
      * <p>
@@ -17,7 +17,7 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T word() {
-        return wordCharacter().oneOrMore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -28,7 +28,7 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T anything() {
-        return anyCharacter().zeroOrMore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,13 +36,12 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T lineBreak() {
-        return oneOf(regex("\\r\\n?"), regex("\\n"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
     START of methods related to groups.
      */
-
     /**
      * Adds a regular expression inside a group.
      * <p>
@@ -52,7 +51,7 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T group(ReadableRegex<?> regexBuilder) {
-        return startGroup().add(regexBuilder).endGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +63,7 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T group(String groupName, ReadableRegex<?> regexBuilder) {
-        return startGroup(groupName).add(regexBuilder).endGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +74,7 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T positiveLookbehind(ReadableRegex<?> regexBuilder) {
-        return startPositiveLookbehind().add(regexBuilder).endGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +85,7 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T negativeLookbehind(ReadableRegex<?> regexBuilder) {
-        return startNegativeLookbehind().add(regexBuilder).endGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +96,7 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T positiveLookahead(ReadableRegex<?> regexBuilder) {
-        return startPositiveLookahead().add(regexBuilder).endGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,6 +107,6 @@ public interface SyntacticSugarBuilder<T extends ReadableRegex<T>> extends Stand
      * @return This builder.
      */
     default T negativeLookahead(ReadableRegex<?> regexBuilder) {
-        return startNegativeLookahead().add(regexBuilder).endGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

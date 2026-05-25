@@ -5,7 +5,6 @@ import com.thoughtworks.paranamer.Paranamer;
 import io.github.ricoapon.readableregex.ReadableRegexPattern;
 import io.github.ricoapon.readableregex.RegexObjectInstantiation;
 import io.github.ricoapon.readableregex.RegexObjectInstantiationException;
-
 import javax.inject.Inject;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -20,6 +19,7 @@ import java.util.stream.Collectors;
  * @param <T> The type of the object to instantiate.
  */
 public class RegexObjectInstantiationImpl<T> implements RegexObjectInstantiation {
+
     /**
      * See {@link RegexObjectInstantiation#instantiateObject(ReadableRegexPattern, String, Class)}.
      * @param pattern The pattern.
@@ -28,12 +28,7 @@ public class RegexObjectInstantiationImpl<T> implements RegexObjectInstantiation
      * @return Instance of {@link T}.
      */
     public T constructObject(ReadableRegexPattern pattern, String data, Class<T> clazz) {
-        Constructor<?> constructor = determineConstructorForInjection(clazz);
-        List<ParameterInfo> parameterInfoList = determineParameterNamesAndTypes(constructor);
-        checkThatPatternHaveANamedGroupForEachParameter(pattern, clazz, parameterInfoList);
-        Matcher matcher = createExactMatcher(pattern, data);
-        Object[] constructorArgs = createConstructorArgs(parameterInfoList, matcher);
-        return createNewInstance(constructor, constructorArgs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,16 +45,10 @@ public class RegexObjectInstantiationImpl<T> implements RegexObjectInstantiation
         if (clazz.getConstructors().length == 1) {
             return clazz.getConstructors()[0];
         }
-
-        List<Constructor<?>> validConstructors = Arrays.stream(clazz.getConstructors())
-                .filter(constructor -> constructor.isAnnotationPresent(Inject.class))
-                .collect(Collectors.toList());
-
+        List<Constructor<?>> validConstructors = Arrays.stream(clazz.getConstructors()).filter(constructor -> constructor.isAnnotationPresent(Inject.class)).collect(Collectors.toList());
         if (validConstructors.size() > 1) {
-            throw new RegexObjectInstantiationException("The class " + clazz.getName() + " has more than one constructor annotated " +
-                    "with @Inject. This is not possible. Fix your code by making sure at most one constructor is annotated with @Inject.");
+            throw new RegexObjectInstantiationException("The class " + clazz.getName() + " has more than one constructor annotated " + "with @Inject. This is not possible. Fix your code by making sure at most one constructor is annotated with @Inject.");
         }
-
         return validConstructors.get(0);
     }
 
@@ -74,10 +63,8 @@ public class RegexObjectInstantiationImpl<T> implements RegexObjectInstantiation
      */
     private List<ParameterInfo> determineParameterNamesAndTypes(Constructor<?> constructor) {
         Paranamer paranamer = new BytecodeReadingParanamer();
-
         String[] parameterNames = paranamer.lookupParameterNames(constructor);
         Class<?>[] parameterTypes = constructor.getParameterTypes();
-
         List<ParameterInfo> parameterInfos = new ArrayList<>();
         for (int i = 0; i < constructor.getParameters().length; i++) {
             parameterInfos.add(new ParameterInfo(parameterNames[i], parameterTypes[i]));
@@ -92,13 +79,10 @@ public class RegexObjectInstantiationImpl<T> implements RegexObjectInstantiation
      * @param parameterInfoList The information about the parameters of the constructor.
      * @throws RegexObjectInstantiationException If the check failed.
      */
-    private void checkThatPatternHaveANamedGroupForEachParameter(ReadableRegexPattern pattern, Class<T> clazz, List<ParameterInfo> parameterInfoList)
-            throws RegexObjectInstantiationException {
+    private void checkThatPatternHaveANamedGroupForEachParameter(ReadableRegexPattern pattern, Class<T> clazz, List<ParameterInfo> parameterInfoList) throws RegexObjectInstantiationException {
         for (ParameterInfo parameterInfo : parameterInfoList) {
             if (!pattern.groups().contains(parameterInfo.getName())) {
-                throw new RegexObjectInstantiationException("The constructor of the class " + clazz.getName() + " has a parameter with the name '" +
-                        parameterInfo.getName() + "'. But this name does not occur in the given pattern. You can fix this by " +
-                        "changing the pattern to add a group with this name.");
+                throw new RegexObjectInstantiationException("The constructor of the class " + clazz.getName() + " has a parameter with the name '" + parameterInfo.getName() + "'. But this name does not occur in the given pattern. You can fix this by " + "changing the pattern to add a group with this name.");
             }
         }
     }
@@ -113,8 +97,7 @@ public class RegexObjectInstantiationImpl<T> implements RegexObjectInstantiation
     private Matcher createExactMatcher(ReadableRegexPattern pattern, String data) throws RegexObjectInstantiationException {
         Matcher matcher = pattern.matches(data);
         if (!matcher.matches()) {
-            throw new RegexObjectInstantiationException("The given pattern does not match the given string. Make sure to write your pattern " +
-                    "in such a way that you match the COMPLETE string.");
+            throw new RegexObjectInstantiationException("The given pattern does not match the given string. Make sure to write your pattern " + "in such a way that you match the COMPLETE string.");
         }
         return matcher;
     }
@@ -128,13 +111,11 @@ public class RegexObjectInstantiationImpl<T> implements RegexObjectInstantiation
     private Object[] createConstructorArgs(List<ParameterInfo> parameterInfoList, Matcher matcher) {
         Object[] constructorArgs = new Object[parameterInfoList.size()];
         int index = 0;
-
         for (ParameterInfo parameterInfo : parameterInfoList) {
             String argAsString = matcher.group(parameterInfo.getName());
             constructorArgs[index] = StringConverter.convertStringTo(parameterInfo.getType(), argAsString);
             index++;
         }
-
         return constructorArgs;
     }
 

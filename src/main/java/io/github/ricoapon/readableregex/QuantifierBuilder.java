@@ -4,6 +4,7 @@ package io.github.ricoapon.readableregex;
  * Builder interface with all the methods that add quantifiers to standalone blocks.
  */
 public interface QuantifierBuilder<T extends ReadableRegex<T>> {
+
     /**
      * Makes the previous block repeat one or more times (greedy). This is the same as adding {@code +}.
      * @return This builder.
@@ -50,7 +51,7 @@ public interface QuantifierBuilder<T extends ReadableRegex<T>> {
      * @return This builder.
      */
     default T atMostNTimes(int n) {
-        return betweenNAndMTimes(0, n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

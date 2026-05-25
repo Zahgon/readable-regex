@@ -1,7 +1,6 @@
 package io.github.ricoapon.readableregex.internal.instantiation;
 
 import io.github.ricoapon.readableregex.RegexObjectInstantiationException;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,12 +10,12 @@ import java.util.function.Function;
  * Class with methods to help convert {@link String}s to any other type.
  */
 public class StringConverter {
+
     private static final Map<Class<?>, Function<String, ?>> CONVERTER_MAP;
 
     static {
         Map<Class<?>, Function<String, ?>> map = new HashMap<>();
         CONVERTER_MAP = Collections.unmodifiableMap(map);
-
         map.put(Byte.class, Byte::valueOf);
         map.put(byte.class, Byte::parseByte);
         map.put(Short.class, Short::valueOf);
@@ -44,11 +43,6 @@ public class StringConverter {
      * @return The converted object.
      */
     public static <T> T convertStringTo(Class<T> clazz, String s) {
-        if (!CONVERTER_MAP.containsKey(clazz)) {
-            throw new RegexObjectInstantiationException("Injecting an object of class " + clazz.getName() + " is not supported.");
-        }
-
-        //noinspection unchecked
-        return (T) CONVERTER_MAP.get(clazz).apply(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

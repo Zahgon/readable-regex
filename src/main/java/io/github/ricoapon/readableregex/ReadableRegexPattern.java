@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
  * to get the {@link Pattern} object.
  */
 public interface ReadableRegexPattern {
+
     /**
      * Matches the regular expression to the text. See {@link Pattern#matcher(CharSequence)} for more information.
      * @param text The text to be matched.
@@ -24,7 +25,7 @@ public interface ReadableRegexPattern {
      * @return {@code true} if the pattern matches the full text, else {@code false}.
      */
     default boolean matchesTextExactly(String text) {
-        return matches(text).matches();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +47,7 @@ public interface ReadableRegexPattern {
      * @return The number of groups used in this pattern.
      */
     default int nrOfGroups() {
-        return groups().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

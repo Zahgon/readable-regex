@@ -4,7 +4,9 @@ package io.github.ricoapon.readableregex.internal.instantiation;
  * Container for information needed about parameters of a constructor.
  */
 public class ParameterInfo {
+
     private final String name;
+
     private final Class<?> type;
 
     public ParameterInfo(String name, Class<?> type) {
@@ -13,10 +15,10 @@ public class ParameterInfo {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

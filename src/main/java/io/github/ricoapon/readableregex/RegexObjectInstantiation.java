@@ -6,6 +6,7 @@ import io.github.ricoapon.readableregex.internal.instantiation.RegexObjectInstan
  * Class with methods that are used to instantiate objects based on regular expressions.
  */
 public interface RegexObjectInstantiation {
+
     /**
      * Creates a new instance of an object of the given class. The following criteria must hold to make this work:
      * <ul>
@@ -20,6 +21,6 @@ public interface RegexObjectInstantiation {
      * @return Instance of {@link T}.
      */
     static <T> T instantiateObject(ReadableRegexPattern pattern, String data, Class<T> clazz) {
-        return new RegexObjectInstantiationImpl<T>().constructObject(pattern, data, clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

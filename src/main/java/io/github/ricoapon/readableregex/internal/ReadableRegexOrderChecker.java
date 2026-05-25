@@ -3,7 +3,6 @@ package io.github.ricoapon.readableregex.internal;
 import io.github.ricoapon.readableregex.PatternFlag;
 import io.github.ricoapon.readableregex.ReadableRegex;
 import io.github.ricoapon.readableregex.ReadableRegexPattern;
-
 import static io.github.ricoapon.readableregex.internal.MethodOrderChecker.Method.*;
 
 /**
@@ -11,7 +10,10 @@ import static io.github.ricoapon.readableregex.internal.MethodOrderChecker.Metho
  * of {@link MethodOrderChecker}.
  */
 public class ReadableRegexOrderChecker<T extends ReadableRegex<T>> extends ReadableRegexBuilder<T> {
-    /** Object for maintaining the status of calling methods. */
+
+    /**
+     * Object for maintaining the status of calling methods.
+     */
     private final MethodOrderChecker methodOrderChecker;
 
     /**
@@ -24,225 +26,186 @@ public class ReadableRegexOrderChecker<T extends ReadableRegex<T>> extends Reada
 
     @Override
     public ReadableRegexPattern buildWithFlags(PatternFlag... patternFlags) {
-        methodOrderChecker.checkCallingMethod(FINISH);
-        return super.buildWithFlags(patternFlags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T regexFromString(String regex) {
-        // We are not actually sure that the regex is a standalone block. If we don't do this however, it is never possible
-        // to add a quantifier after this block. I leave the user responsible for the outcome.
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.regexFromString(regex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T add(ReadableRegexPattern pattern) {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.add(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T literal(String literalValue) {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.literal(literalValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T digit() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.digit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T whitespace() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.whitespace();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T tab() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.tab();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T oneOf(ReadableRegex<?>... regexBuilders) {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.oneOf(regexBuilders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T range(char... boundaries) {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.range(boundaries);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T notInRange(char... boundaries) {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.notInRange(boundaries);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T anyCharacterOf(String characters) {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.anyCharacterOf(characters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T anyCharacterExcept(String characters) {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.anyCharacterExcept(characters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T wordCharacter() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.wordCharacter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T nonWordCharacter() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.nonWordCharacter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T wordBoundary() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.wordBoundary();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T nonWordBoundary() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.nonWordBoundary();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T anyCharacter() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.anyCharacter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startOfLine() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.startOfLine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startOfInput() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.startOfInput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T endOfLine() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.endOfLine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T endOfInput() {
-        methodOrderChecker.checkCallingMethod(STANDALONE_BLOCK);
-        return super.endOfInput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T oneOrMore() {
-        methodOrderChecker.checkCallingMethod(QUANTIFIER);
-        return super.oneOrMore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T optional() {
-        methodOrderChecker.checkCallingMethod(QUANTIFIER);
-        return super.optional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T zeroOrMore() {
-        methodOrderChecker.checkCallingMethod(QUANTIFIER);
-        return super.zeroOrMore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T exactlyNTimes(int n) {
-        methodOrderChecker.checkCallingMethod(QUANTIFIER);
-        return super.exactlyNTimes(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T atLeastNTimes(int n) {
-        methodOrderChecker.checkCallingMethod(QUANTIFIER);
-        return super.atLeastNTimes(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T betweenNAndMTimes(int n, int m) {
-        methodOrderChecker.checkCallingMethod(QUANTIFIER);
-        return super.betweenNAndMTimes(n, m);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T reluctant() {
-        methodOrderChecker.checkCallingMethod(RELUCTANT_OR_POSSESSIVE);
-        return super.reluctant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T possessive() {
-        methodOrderChecker.checkCallingMethod(RELUCTANT_OR_POSSESSIVE);
-        return super.possessive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startGroup() {
-        methodOrderChecker.checkCallingMethod(START_GROUP);
-        return super.startGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startGroup(String groupName) {
-        methodOrderChecker.checkCallingMethod(START_GROUP);
-        return super.startGroup(groupName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startUnnamedGroup() {
-        methodOrderChecker.checkCallingMethod(START_GROUP);
-        return super.startUnnamedGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startPositiveLookbehind() {
-        methodOrderChecker.checkCallingMethod(START_GROUP);
-        return super.startPositiveLookbehind();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startNegativeLookbehind() {
-        methodOrderChecker.checkCallingMethod(START_GROUP);
-        return super.startNegativeLookbehind();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startPositiveLookahead() {
-        methodOrderChecker.checkCallingMethod(START_GROUP);
-        return super.startPositiveLookahead();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T startNegativeLookahead() {
-        methodOrderChecker.checkCallingMethod(START_GROUP);
-        return super.startNegativeLookahead();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T endGroup() {
-        methodOrderChecker.checkCallingMethod(END_GROUP);
-        return super.endGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

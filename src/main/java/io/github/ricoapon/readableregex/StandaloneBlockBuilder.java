@@ -7,6 +7,7 @@ package io.github.ricoapon.readableregex;
  * the expression {@code ab?}. This is different from {@code (ab)?}).
  */
 public interface StandaloneBlockBuilder<T extends ReadableRegex<T>> {
+
     /**
      * Appends the regular expression. The value is not changed or sanitized in any way.
      * <p>
@@ -23,7 +24,7 @@ public interface StandaloneBlockBuilder<T extends ReadableRegex<T>> {
      * @return This builder.
      */
     default T add(ReadableRegex<?> regexBuilder) {
-        return add(regexBuilder.build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
